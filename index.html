@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CLÁSSICO – Restaurant Halal · Brumath</title>
+  <meta name="description" content="Restaurant halal à Brumath. Tacos, burgers, sandwichs. Sur place, à emporter ou en livraison. Note 4,8/5.">
+  <style>
+/* ============================================================
+   CLÁSSICO – Restaurant Halal · Brumath
+   style.css — Design system noir / rouge / blanc
+   ============================================================ */
+
+/* ---------- Variables ---------- */
+:root {
+  --red:        #c0392b;
+  --red-dark:   #922b21;
+  --red-light:  #e74c3c;
+  --black:      #0d0d0d;
+  --dark:       #1a1a1a;
+  --dark2:      #242424;
+  --grey:       #2e2e2e;
+  --muted:      #888;
+  --light:      #f4f4f4;
+  --white:      #ffffff;
+  --border:     rgba(255,255,255,0.08);
+
+  --font-display: 'Arial Narrow', Arial, sans-serif;
+  --font-body:    'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  --radius:     12px;
+  --radius-lg:  20px;
+  --shadow:     0 8px 32px rgba(0,0,0,0.4);
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: var(--font-body); }
+
+/* ---------- Utilities ---------- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.red { color: var(--red); }
+
+.section-label {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+.section-label.centered { text-align: center; }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+  margin-bottom: 20px;
+}
+.section-title.centered { text-align: center; }
+
+/* ---------- Buttons ---------- */
+.btn-red {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--red);
+  color: var(--white);
+  padding: 14px 32px;
+  border-radius: 100px;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 2px solid var(--red);
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.btn-red:hover {
+  background: var(--red-light);
+  border-color: var(--red-light);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(192, 57, 43, 0.5);
+}
+.btn-red.full-width {
+  width: 100%;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--white);
+  padding: 14px 32px;
+  border-radius: 100px;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 2px solid rgba(255,255,255,0.4);
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.btn-outline:hover {
+  border-color: var(--white);
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-3px);
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: transparent;
+  transition: background var(--transition), box-shadow var(--transition);
+  padding: 0;
+}
+#navbar.scrolled {
+  background: rgba(13, 13, 13, 0.97);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--white);
+  text-transform: uppercase;
+  transition: color var(--transition);
+}
+.nav-logo span { color: var(--red); }
+.nav-logo:hover { color: var(--red); }
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.nav-links a {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  transition: color var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 2px;
+  background: var(--red);
+  transition: width var(--transition);
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  background: var(--red) !important;
+  color: var(--white) !important;
+  padding: 10px 22px;
+  border-radius: 100px;
+  font-weight: 700 !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: var(--red-light) !important; }
+
+/* Burger menu (mobile) */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 6px;
+}
+.nav-toggle span {
+  display: block;
+  width: 24px; height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+.nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-img-placeholder {
+  width: 100%;
+  height: 100%;
+}
+.hero-img-placeholder svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(13,13,13,0.92) 0%,
+    rgba(192,57,43,0.15) 50%,
+    rgba(13,13,13,0.95) 100%
+  );
+  z-index: 1;
+}
+
+/* Animated grain texture */
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 750px;
+  padding: 0 24px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(192, 57, 43, 0.2);
+  border: 1px solid rgba(192, 57, 43, 0.5);
+  color: #ff8a80;
+  padding: 8px 20px;
+  border-radius: 100px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 14vw, 11rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  text-shadow: 0 4px 40px rgba(0,0,0,0.5);
+}
+.title-line { color: var(--white); }
+.title-accent {
+  color: var(--red);
+  position: relative;
+  display: inline-block;
+  text-shadow: 0 0 60px rgba(192,57,43,0.8);
+}
+
+.hero-sub {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.hero-badges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.badge-item {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.7);
+}
+
+/* Scroll down arrow */
+.scroll-down {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+}
+.scroll-down span {
+  display: block;
+  width: 16px; height: 16px;
+  border-right: 2px solid rgba(255,255,255,0.4);
+  border-bottom: 2px solid rgba(255,255,255,0.4);
+  transform: rotate(45deg);
+  animation: scrollBounce 1.5s ease-in-out infinite;
+}
+@keyframes scrollBounce {
+  0%, 100% { transform: rotate(45deg) translateY(0); opacity: 0.4; }
+  50%       { transform: rotate(45deg) translateY(6px); opacity: 1; }
+}
+
+/* ============================================================
+   REVEAL ANIMATIONS
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger hero reveals on load */
+.hero-badge.visible    { transition-delay: 0.1s; }
+.hero-title.visible    { transition-delay: 0.25s; }
+.hero-sub.visible      { transition-delay: 0.4s; }
+.hero-actions.visible  { transition-delay: 0.55s; }
+.hero-badges.visible   { transition-delay: 0.7s; }
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+#about {
+  padding: 120px 0;
+  background: var(--dark);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-text p {
+  color: rgba(255,255,255,0.65);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+.about-text p strong { color: var(--white); }
+
+.about-stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.stat { display: flex; flex-direction: column; gap: 4px; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1;
+}
+.stat-num .star { color: var(--red); font-size: 1.8rem; }
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.about-visual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.about-card {
+  background: var(--grey);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 22px;
+  transition: transform var(--transition), border-color var(--transition);
+}
+.about-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(192,57,43,0.4);
+}
+.card-emoji {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 12px;
+}
+.about-card strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--white);
+  display: block;
+  margin-bottom: 6px;
+}
+.about-card p {
+  font-size: 0.83rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+/* Stagger about cards */
+.card-1 { animation-delay: 0.1s; }
+.card-2 { animation-delay: 0.2s; }
+.card-3 { animation-delay: 0.3s; }
+.card-4 { animation-delay: 0.4s; }
+
+/* ============================================================
+   MENU
+   ============================================================ */
+#menu {
+  padding: 120px 0;
+  background: var(--black);
+}
+
+/* Tabs */
+.menu-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 48px 0 48px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  background: var(--dark2);
+  color: rgba(255,255,255,0.6);
+  border: 1px solid var(--border);
+  padding: 12px 24px;
+  border-radius: 100px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: var(--transition);
+}
+.tab-btn:hover {
+  color: var(--white);
+  border-color: rgba(255,255,255,0.2);
+}
+.tab-btn.active {
+  background: var(--red);
+  color: var(--white);
+  border-color: var(--red);
+}
+
+/* Tab content */
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Menu grid */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.menu-item {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.menu-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(192,57,43,0.3);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+.menu-item.featured {
+  border-color: rgba(192,57,43,0.5);
+  background: linear-gradient(135deg, var(--dark2), rgba(192,57,43,0.08));
+}
+
+.menu-img {
+  font-size: 2.8rem;
+  flex-shrink: 0;
+  width: 64px; height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+}
+
+.menu-info { flex: 1; }
+.menu-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--white);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.menu-info p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+.menu-price {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--red);
+}
+.tag {
+  background: var(--red);
+  color: var(--white);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 100px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-family: var(--font-body);
+}
+
+/* ============================================================
+   AVIS
+   ============================================================ */
+#avis {
+  padding: 120px 0;
+  background: var(--dark);
+}
+
+.rating-global {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+}
+.rating-num {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1;
+}
+.rating-stars {
+  font-size: 1.8rem;
+  color: var(--red);
+}
+.rating-count {
+  font-size: 0.9rem;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.review-card {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  transition: transform var(--transition), border-color var(--transition);
+}
+.review-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(192,57,43,0.3);
+}
+
+.review-stars {
+  color: var(--red);
+  font-size: 1rem;
+  margin-bottom: 14px;
+  letter-spacing: 2px;
+}
+.review-text {
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.reviewer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.reviewer-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.reviewer strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+.reviewer span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ============================================================
+   INFOS
+   ============================================================ */
+#infos {
+  padding: 120px 0;
+  background: var(--black);
+}
+
+.infos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 48px;
+  align-items: start;
+  margin-top: 60px;
+}
+
+.infos-details { display: flex; flex-direction: column; gap: 28px; }
+
+.info-block {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.info-icon {
+  font-size: 1.5rem;
+  width: 48px; height: 48px;
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.info-block h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 6px;
+}
+.info-block p, .info-block a {
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.6;
+}
+.info-block a:hover { color: var(--red); }
+
+.hours-table { border-collapse: collapse; width: 100%; }
+.hours-table td {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.65);
+  padding: 4px 0;
+}
+.hours-table td:first-child {
+  color: rgba(255,255,255,0.4);
+  width: 110px;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.5px;
+}
+
+.service-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.service-tags span {
+  background: rgba(192,57,43,0.15);
+  border: 1px solid rgba(192,57,43,0.3);
+  color: #ff8a80;
+  padding: 5px 14px;
+  border-radius: 100px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* Google Maps */
+.map-container {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  height: 480px;
+  position: relative;
+}
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  filter: grayscale(60%) invert(10%);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 24px 40px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: var(--white);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.footer-logo span { color: var(--red); }
+.footer-brand p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.halal-badge {
+  display: inline-block;
+  background: rgba(192,57,43,0.15);
+  border: 1px solid rgba(192,57,43,0.3);
+  color: #ff8a80 !important;
+  padding: 4px 14px;
+  border-radius: 100px;
+  font-size: 0.8rem !important;
+}
+
+.footer-contact h4,
+.footer-links h4 {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 16px;
+}
+.footer-contact p, .footer-contact a {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.8;
+  display: block;
+}
+.footer-contact a:hover { color: var(--white); }
+
+.footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links a {
+  font-size: 0.88rem;
+  color: var(--muted);
+  transition: color var(--transition);
+}
+.footer-links a:hover { color: var(--red); }
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.footer-bottom p {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.25);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .about-grid    { grid-template-columns: 1fr; gap: 48px; }
+  .infos-grid    { grid-template-columns: 1fr; }
+  .map-container { height: 350px; }
+  .footer-inner  { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  /* Nav mobile */
+  .nav-toggle { display: flex; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    background: rgba(13,13,13,0.98);
+    backdrop-filter: blur(16px);
+    flex-direction: column;
+    gap: 0;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links li { width: 100%; }
+  .nav-links a {
+    display: block;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-links a::after { display: none; }
+  .nav-cta { margin: 12px 24px; border-radius: var(--radius); }
+
+  /* Hero */
+  .hero-title { font-size: clamp(4rem, 18vw, 7rem); }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn-red,
+  .hero-actions .btn-outline { width: 100%; justify-content: center; }
+
+  /* About */
+  .about-visual { grid-template-columns: 1fr 1fr; }
+  .about-stats  { flex-wrap: wrap; gap: 20px; }
+
+  /* Menu */
+  .menu-grid { grid-template-columns: 1fr; }
+
+  /* Reviews */
+  .reviews-grid { grid-template-columns: 1fr; }
+
+  /* Footer */
+  .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+}
+
+@media (max-width: 480px) {
+  .about-visual { grid-template-columns: 1fr; }
+  .hero-badges  { flex-direction: column; align-items: center; }
+  .menu-tabs    { gap: 6px; }
+  .tab-btn      { font-size: 0.85rem; padding: 10px 16px; }
+}
+
+</style>
+  
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">CLÁ<span>SS</span>ICO</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#avis">Avis</a></li>
+        <li><a href="#infos">Contact</a></li>
+        <li><a href="tel:0981341086" class="nav-cta">Commander</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section id="hero">
+    <div class="hero-bg">
+      <!-- Placeholder image via SVG pattern -->
+      <div class="hero-overlay"></div>
+      <div class="hero-img-placeholder">
+        <svg viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <!-- Dark background -->
+          <rect width="1440" height="900" fill="#111"/>
+          <!-- Abstract food shapes -->
+          <circle cx="720" cy="450" r="320" fill="#1a0a00" opacity="0.9"/>
+          <circle cx="720" cy="450" r="220" fill="#2a1000" opacity="0.8"/>
+          <!-- Burger bun top -->
+          <ellipse cx="720" cy="380" rx="180" ry="90" fill="#8B4513" opacity="0.7"/>
+          <!-- Patty -->
+          <ellipse cx="720" cy="450" rx="190" ry="40" fill="#3d1c00" opacity="0.8"/>
+          <!-- Lettuce -->
+          <ellipse cx="720" cy="435" rx="200" ry="22" fill="#2d5a1b" opacity="0.6"/>
+          <!-- Cheese -->
+          <ellipse cx="720" cy="422" rx="195" ry="18" fill="#d4841a" opacity="0.5"/>
+          <!-- Bun bottom -->
+          <ellipse cx="720" cy="490" rx="185" ry="55" fill="#8B4513" opacity="0.7"/>
+          <!-- Sesame seeds -->
+          <ellipse cx="680" cy="360" rx="8" ry="4" fill="#f5deb3" opacity="0.6" transform="rotate(-20 680 360)"/>
+          <ellipse cx="720" cy="350" rx="8" ry="4" fill="#f5deb3" opacity="0.6"/>
+          <ellipse cx="760" cy="358" rx="8" ry="4" fill="#f5deb3" opacity="0.6" transform="rotate(15 760 358)"/>
+          <ellipse cx="700" cy="370" rx="6" ry="3" fill="#f5deb3" opacity="0.5" transform="rotate(30 700 370)"/>
+          <ellipse cx="745" cy="368" rx="6" ry="3" fill="#f5deb3" opacity="0.5" transform="rotate(-10 745 368)"/>
+          <!-- Steam lines -->
+          <path d="M660 320 Q655 300 660 280 Q665 260 660 240" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.15" stroke-linecap="round"/>
+          <path d="M720 310 Q715 290 720 270 Q725 250 720 230" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.15" stroke-linecap="round"/>
+          <path d="M780 318 Q775 298 780 278 Q785 258 780 238" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.15" stroke-linecap="round"/>
+          <!-- Glow -->
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#c0392b" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#c0392b" stop-opacity="0"/>
+          </radialGradient>
+          <circle cx="720" cy="450" r="380" fill="url(#glow)"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge reveal">🔥 Halal · 4,8/5 · +150 avis</div>
+      <h1 class="hero-title reveal">
+        <span class="title-line">CLÁ</span><span class="title-accent">SS</span><span class="title-line">ICO</span>
+      </h1>
+      <p class="hero-sub reveal">Tacos • Burgers • Sandwichs<br>Brumath, Alsace</p>
+      <div class="hero-actions reveal">
+        <a href="#menu" class="btn-red">Voir le menu</a>
+        <a href="tel:0981341086" class="btn-outline">📞 Commander</a>
+      </div>
+      <div class="hero-badges reveal">
+        <div class="badge-item">🏠 Sur place</div>
+        <div class="badge-item">🥡 À emporter</div>
+        <div class="badge-item">🚗 Livraison</div>
+      </div>
+    </div>
+
+    <a href="#about" class="scroll-down" aria-label="Défiler">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- ========== À PROPOS ========== -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <div class="section-label">Notre histoire</div>
+          <h2 class="section-title">La street food <span class="red">à son meilleur.</span></h2>
+          <p>Bienvenue chez <strong>CLÁSSICO</strong>, le restaurant halal qui redéfinit la street food à Brumath. Chaque plat est préparé avec soin, des ingrédients frais et une générosité qui fait toute la différence.</p>
+          <p>Que vous veniez pour un tacos bien garni, un burger juteux ou un sandwich croustillant, vous trouverez ici une cuisine qui donne le sourire — et qui donne envie de revenir.</p>
+          <div class="about-stats">
+            <div class="stat">
+              <span class="stat-num">4,8<span class="star">★</span></span>
+              <span class="stat-label">Note Google</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">150+</span>
+              <span class="stat-label">Avis clients</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">10€</span>
+              <span class="stat-label">Prix moyen</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="about-card card-1">
+            <span class="card-emoji">🌮</span>
+            <strong>Tacos généreux</strong>
+            <p>Garnis à la perfection, saucés comme il faut</p>
+          </div>
+          <div class="about-card card-2">
+            <span class="card-emoji">✨</span>
+            <strong>Propre & accueillant</strong>
+            <p>Un cadre soigné pour un repas agréable</p>
+          </div>
+          <div class="about-card card-3">
+            <span class="card-emoji">❤️</span>
+            <strong>100% Halal</strong>
+            <p>Certifié halal, toujours frais</p>
+          </div>
+          <div class="about-card card-4">
+            <span class="card-emoji">⚡</span>
+            <strong>Service rapide</strong>
+            <p>Commandez, on s'occupe du reste</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MENU ========== -->
+  <section id="menu">
+    <div class="container">
+      <div class="section-label centered">Notre carte</div>
+      <h2 class="section-title centered">Choisissez <span class="red">votre plaisir.</span></h2>
+
+      <!-- Tabs -->
+      <div class="menu-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="tacos" role="tab">🌮 Tacos</button>
+        <button class="tab-btn" data-tab="burgers" role="tab">🍔 Burgers</button>
+        <button class="tab-btn" data-tab="sandwichs" role="tab">🥖 Sandwichs</button>
+        <button class="tab-btn" data-tab="menus" role="tab">🍟 Menus</button>
+        <button class="tab-btn" data-tab="boissons" role="tab">🥤 Boissons</button>
+      </div>
+
+      <!-- TACOS -->
+      <div class="tab-content active" id="tab-tacos">
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="menu-img">🌮</div>
+            <div class="menu-info">
+              <h3>Tacos Classique</h3>
+              <p>Viande de bœuf, fromage fondu, salade, tomates, sauce maison</p>
+              <span class="menu-price">7,50€</span>
+            </div>
+          </div>
+          <div class="menu-item featured">
+            <div class="menu-img">🔥</div>
+            <div class="menu-info">
+              <h3>Tacos XL <span class="tag">Populaire</span></h3>
+              <p>Double viande, triple fromage, légumes frais, sauce piquante maison</p>
+              <span class="menu-price">10,50€</span>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-img">🌮</div>
+            <div class="menu-info">
+              <h3>Tacos Poulet</h3>
+              <p>Escalope de poulet grillé, cheddar, sauce blanche, crudités</p>
+              <span class="menu-price">8,00€</span>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-img">🌮</div>
+            <div class="menu-info">
+              <h3>Tacos Mixte</h3>
+              <p>Bœuf + poulet, 3 fromages, légumes grillés, sauce spéciale CLÁSSICO</p>
+              <span class="menu-price">9,50€</span>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-img">🌮</div>
+            <div class="menu-info">
+              <h3>Tacos Végé</h3>
+              <p>Légumes rôtis, halloumi fondu, sauce yaourt, herbes fraîches</p>
+              <span class="menu-price">7,00€</span>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-img">🌮</div>
+            <div class="menu-info">
+              <h3>Tacos Merguez</h3>
+              <p>Merguez grillées, fromage raclette, oignons caramélisés, harissa douce</p>
+              <span class="menu-price">9,00€</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BURGERS -->
+      <div class="tab-content" id="tab-burgers">
+        <div class="menu-grid">
+          <div class="menu-item featured">
+            <div class="menu-img">🍔</div>
+            <div class="menu-info">
+              <h3>CLÁSSICO Burger <span class="tag">Signature</span></h3>
+              <p>Steak bœuf 180g, cheddar, bacon halal, salade, tomate, sauce spéciale</p>
+              <span class="menu-price">11,00€</span>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-img">🍔</div>
+            <div class="menu-info">
+              <h3>Smash Burger</h3>
+              <p>Double smash patty, double cheddar, cornichons, sauce smash maison</p>
+              <span class="menu-price">12,50€</span>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-img">🍔</div>
+            <div class="menu-info">
+              <h3>Crispy Chicken</h3>
+              <p>Escalope de poulet pané croustillant, coleslaw, sauce honey mustard</p>
+              <span class="menu-price">10,00€</span>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-img">🍔</div>
+            <div class="menu-info">
+              <h3>Double Cheese</h3>
+              <p>Double steak, quadruple cheddar, oignons frits, ketchup maison</p>
+              <span class="menu-price">13,00€</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SANDWICHS -->
+      <div class="tab-content" id="tab-sandwichs">
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="menu-img">🥖</div>
+            <div class="menu-info">
+              <h3>Sandwich Poulet Grillé</h3>
+              <p>Poulet grillé mariné, salade, tomate, sauce mayo citron, pain artisan</p>
+              <span class="menu-price">7,00€</span>
+            </div>
+          </div>
+          <div class="menu-item featured">
+            <div class="menu-img">🥖</div>
+            <div class="menu-info">
+              <h3>Panini Bœuf <span class="tag">Coup de cœur</span></h3>
+              <p>Bœuf haché, mozzarella fondante, poivrons, sauce tomate maison</p>
+              <span class="menu-price">8,50€</span>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-img">🥖</div>
+            <div class="menu-info">
+              <h3>Wrap Mixte</h3>
+              <p>Poulet + bœuf, crudités, fromage frais, sauce orientale</p>
+              <span class="menu-price">8,00€</span>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-img">🥖</div>
+            <div class="menu-info">
+              <h3>Croque CLÁSSICO</h3>
+              <p>Jambon halal, emmental gratiné, sauce béchamel légère</p>
+              <span class="menu-price">6,50€</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MENUS -->
+      <div class="tab-content" id="tab-menus">
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="menu-img">🍟</div>
+            <div class="menu-info">
+              <h3>Menu Simple</h3>
+              <p>1 plat + 1 boisson au choix</p>
+              <span class="menu-price">à partir de 10,00€</span>
+            </div>
+          </div>
+          <div class="menu-item featured">
+            <div class="menu-img">⭐</div>
+            <div class="menu-info">
+              <h3>Menu Complet <span class="tag">Meilleure valeur</span></h3>
+              <p>1 plat + frites maison + boisson + dessert du jour</p>
+              <span class="menu-price">à partir de 14,00€</span>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-img">👨‍👩‍👧</div>
+            <div class="menu-info">
+              <h3>Menu Famille</h3>
+              <p>4 plats + 4 boissons + 2 portions de frites maison</p>
+              <span class="menu-price">à partir de 38,00€</span>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-img">🧒</div>
+            <div class="menu-info">
+              <h3>Menu Enfant</h3>
+              <p>1 plat junior + frites + jus de fruit + surprise</p>
+              <span class="menu-price">8,00€</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOISSONS -->
+      <div class="tab-content" id="tab-boissons">
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="menu-img">🥤</div>
+            <div class="menu-info">
+              <h3>Sodas</h3>
+              <p>Coca-Cola, Fanta, Sprite, Ice Tea · 33cl</p>
+              <span class="menu-price">2,50€</span>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-img">🧃</div>
+            <div class="menu-info">
+              <h3>Jus de fruits</h3>
+              <p>Orange, Pomme, Multifruits · 100% pur jus</p>
+              <span class="menu-price">3,00€</span>
+            </div>
+          </div>
+          <div class="menu-item featured">
+            <div class="menu-img">🥛</div>
+            <div class="menu-info">
+              <h3>Milkshake <span class="tag">Maison</span></h3>
+              <p>Vanille, Fraise, Chocolat, Caramel · fait à la commande</p>
+              <span class="menu-price">5,00€</span>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-img">💧</div>
+            <div class="menu-info">
+              <h3>Eau minérale</h3>
+              <p>Plate ou gazeuse · 50cl</p>
+              <span class="menu-price">1,50€</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== AVIS ========== -->
+  <section id="avis">
+    <div class="container">
+      <div class="section-label centered">Ce qu'ils disent</div>
+      <h2 class="section-title centered">Ils ont <span class="red">adoré.</span></h2>
+      <div class="rating-global">
+        <span class="rating-num">4,8</span>
+        <div class="rating-stars">★★★★★</div>
+        <span class="rating-count">+150 avis Google</span>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Accueil vraiment chaleureux, le patron est super sympa. Les tacos sont incroyables, bien garnis et les sauces sont au top. Je recommande vivement !"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">K</div>
+            <div>
+              <strong>Karim B.</strong>
+              <span>Il y a 2 semaines</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Restaurant très propre, ambiance conviviale. Le burger CLÁSSICO est une tuerie ! Les frites maison sont croustillantes à souhait. On reviendra !"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">S</div>
+            <div>
+              <strong>Sarah M.</strong>
+              <span>Il y a 1 mois</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Les meilleurs tacos de la région sans hésitation. Portions généreuses, prix raisonnables et surtout un accueil au top. Bravo à toute l'équipe !"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">Y</div>
+            <div>
+              <strong>Youssef T.</strong>
+              <span>Il y a 3 semaines</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"J'ai commandé à emporter plusieurs fois, toujours aussi bon. La sauce maison est unique, on ne retrouve ça nulle part ailleurs. Un vrai coup de cœur !"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">A</div>
+            <div>
+              <strong>Aline P.</strong>
+              <span>Il y a 1 semaine</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Livraison rapide et plats encore chauds à l'arrivée. Le smash burger est à tomber. Belle découverte, ce restaurant mérite largement sa note !"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">M</div>
+            <div>
+              <strong>Maxime L.</strong>
+              <span>Il y a 2 mois</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Endroit propre et bien tenu, le personnel est agréable et souriant. Les sandwichs sont frais et savoureux. Parfait pour un déjeuner rapide et copieux !"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">F</div>
+            <div>
+              <strong>Fatima R.</strong>
+              <span>Il y a 3 jours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== INFOS ========== -->
+  <section id="infos">
+    <div class="container">
+      <div class="section-label centered">Nous trouver</div>
+      <h2 class="section-title centered">Venez nous <span class="red">rendre visite.</span></h2>
+      <div class="infos-grid">
+
+        <!-- Infos pratiques -->
+        <div class="infos-details">
+          <div class="info-block">
+            <div class="info-icon">📍</div>
+            <div>
+              <h3>Adresse</h3>
+              <p>5 Rue du Général Rampont<br>67170 Brumath, France</p>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">📞</div>
+            <div>
+              <h3>Téléphone</h3>
+              <a href="tel:0981341086">09 81 34 10 86</a>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">🕐</div>
+            <div>
+              <h3>Horaires</h3>
+              <table class="hours-table">
+                <tr><td>Lun – Ven</td><td>11h00 – 22h00</td></tr>
+                <tr><td>Samedi</td><td>11h00 – 23h00</td></tr>
+                <tr><td>Dimanche</td><td>12h00 – 21h00</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">🚗</div>
+            <div>
+              <h3>Services</h3>
+              <div class="service-tags">
+                <span>Sur place</span>
+                <span>À emporter</span>
+                <span>Livraison</span>
+                <span>Sans contact</span>
+              </div>
+            </div>
+          </div>
+          <a href="tel:0981341086" class="btn-red full-width">📞 Appeler pour commander</a>
+        </div>
+
+        <!-- Google Maps -->
+        <div class="map-container">
+          <iframe
+            src="https://maps.google.com/maps?q=5+Rue+du+General+Rampont+67170+Brumath&output=embed"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="CLÁSSICO sur Google Maps">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">CLÁ<span>SS</span>ICO</div>
+        <p>Restaurant halal · Brumath, Alsace</p>
+        <p class="halal-badge">☪️ 100% Halal certifié</p>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>📍 5 Rue du Général Rampont<br>67170 Brumath</p>
+        <p><a href="tel:0981341086">📞 09 81 34 10 86</a></p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#about">À propos</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#avis">Avis clients</a></li>
+          <li><a href="#infos">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 CLÁSSICO · Tous droits réservés · 5 Rue du Général Rampont, 67170 Brumath</p>
+    </div>
+  </footer>
+
+  <script>
+/* ============================================================
+   CLÁSSICO – Restaurant Halal · Brumath
+   script.js — Interactions & animations
+   ============================================================ */
+
+// ============================================================
+// 1. NAVIGATION — Sticky + scroll effect + mobile toggle
+// ============================================================
+
+const navbar    = document.getElementById('navbar');
+const navToggle = document.getElementById('navToggle');
+const navLinks  = document.getElementById('navLinks');
+
+/**
+ * Ajoute la classe "scrolled" à la nav dès que l'utilisateur
+ * descend de plus de 60px, ce qui déclenche le fond sombre.
+ */
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+
+/**
+ * Menu hamburger pour mobile :
+ * - toggle la classe "open" sur le bouton (animation X)
+ * - toggle la classe "open" sur la liste de liens
+ */
+navToggle.addEventListener('click', () => {
+  navToggle.classList.toggle('open');
+  navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', navLinks.classList.contains('open'));
+});
+
+/**
+ * Ferme le menu mobile quand l'utilisateur clique sur un lien.
+ */
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navToggle.classList.remove('open');
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  });
+});
+
+/**
+ * Ferme le menu mobile si l'utilisateur clique en dehors.
+ */
+document.addEventListener('click', (e) => {
+  if (!navbar.contains(e.target) && navLinks.classList.contains('open')) {
+    navToggle.classList.remove('open');
+    navLinks.classList.remove('open');
+  }
+});
+
+
+// ============================================================
+// 2. REVEAL ON SCROLL — Intersection Observer
+// ============================================================
+
+/**
+ * Observe tous les éléments avec la classe .reveal et
+ * leur ajoute .visible quand ils entrent dans le viewport.
+ * Utilise IntersectionObserver pour la performance.
+ */
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // On arrête d'observer une fois l'animation jouée
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },
+  {
+    threshold: 0.15,  // Déclenche quand 15% de l'élément est visible
+    rootMargin: '0px 0px -40px 0px'
+  }
+);
+
+// Observe tous les éléments animables
+document.querySelectorAll(
+  '.reveal, .about-card, .menu-item, .review-card, .info-block, .step'
+).forEach(el => {
+  revealObserver.observe(el);
+});
+
+
+// ============================================================
+// 3. HERO — Déclenche les animations au chargement de la page
+// ============================================================
+
+/**
+ * Les éléments du hero ont besoin d'être révélés dès le
+ * chargement (pas besoin de scroll).
+ */
+window.addEventListener('load', () => {
+  // Petit délai pour laisser le CSS se charger
+  setTimeout(() => {
+    document.querySelectorAll('.hero-content .reveal').forEach(el => {
+      el.classList.add('visible');
+    });
+  }, 100);
+});
+
+
+// ============================================================
+// 4. MENU TABS — Système d'onglets
+// ============================================================
+
+const tabButtons  = document.querySelectorAll('.tab-btn');
+const tabContents = document.querySelectorAll('.tab-content');
+
+/**
+ * Au clic sur un onglet :
+ * 1. Retire la classe active de tous les boutons et contenus
+ * 2. Active le bouton cliqué et le contenu correspondant
+ * 3. Rejoue les animations reveal pour les nouveaux éléments
+ */
+tabButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const targetTab = btn.dataset.tab;
+
+    // Désactive tous
+    tabButtons.forEach(b => b.classList.remove('active'));
+    tabContents.forEach(c => c.classList.remove('active'));
+
+    // Active le bon
+    btn.classList.add('active');
+    const targetContent = document.getElementById(`tab-${targetTab}`);
+    targetContent.classList.add('active');
+
+    // Réinitialise et rejoue les animations des items du tab
+    targetContent.querySelectorAll('.menu-item').forEach((item, i) => {
+      item.style.opacity = '0';
+      item.style.transform = 'translateY(20px)';
+      setTimeout(() => {
+        item.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        item.style.opacity = '1';
+        item.style.transform = 'translateY(0)';
+      }, i * 60); // Stagger de 60ms par item
+    });
+  });
+});
+
+
+// ============================================================
+// 5. SMOOTH SCROLL avec offset navbar
+// ============================================================
+
+/**
+ * Surcharge le comportement des liens ancres pour tenir
+ * compte de la hauteur de la navbar fixe.
+ */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const targetId = this.getAttribute('href');
+    if (targetId === '#') return;
+
+    const target = document.querySelector(targetId);
+    if (!target) return;
+
+    const navHeight = navbar.offsetHeight;
+    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 16;
+
+    window.scrollTo({
+      top: targetPosition,
+      behavior: 'smooth'
+    });
+  });
+});
+
+
+// ============================================================
+// 6. ACTIVE NAV LINK — Highlight selon la section visible
+// ============================================================
+
+/**
+ * Met en évidence le lien de navigation correspondant à la
+ * section actuellement visible dans le viewport.
+ */
+const sections   = document.querySelectorAll('section[id]');
+const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+
+const sectionObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navAnchors.forEach(a => {
+          a.style.color = a.getAttribute('href') === `#${id}`
+            ? 'var(--white)'
+            : '';
+        });
+      }
+    });
+  },
+  {
+    threshold: 0.4, // Section considérée "active" quand 40% est visible
+    rootMargin: '-80px 0px 0px 0px'
+  }
+);
+
+sections.forEach(section => sectionObserver.observe(section));
+
+
+// ============================================================
+// 7. ABOUT CARDS — Stagger animation à l'entrée du viewport
+// ============================================================
+
+/**
+ * Anime les cartes "À propos" avec un décalage progressif
+ * pour créer un effet de cascade.
+ */
+const aboutCards = document.querySelectorAll('.about-card');
+
+const cardObserver = new IntersectionObserver(
+  (entries) => {
+    if (entries.some(e => e.isIntersecting)) {
+      aboutCards.forEach((card, i) => {
+        setTimeout(() => {
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, i * 100);
+      });
+      // Arrête d'observer après la première animation
+      aboutCards.forEach(c => cardObserver.unobserve(c));
+    }
+  },
+  { threshold: 0.2 }
+);
+
+// Initialise les cartes cachées
+aboutCards.forEach(card => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(30px)';
+  card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  cardObserver.observe(card);
+});
+
+
+// ============================================================
+// 8. DÉCLENCHE LE PREMIER ONGLET au chargement
+// ============================================================
+
+/**
+ * S'assure que le premier onglet est actif et ses items sont
+ * visibles dès le chargement de la page.
+ */
+document.addEventListener('DOMContentLoaded', () => {
+  const firstTab = document.querySelector('.tab-content.active');
+  if (firstTab) {
+    firstTab.querySelectorAll('.menu-item').forEach((item, i) => {
+      item.style.opacity = '0';
+      item.style.transform = 'translateY(20px)';
+      setTimeout(() => {
+        item.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        item.style.opacity = '1';
+        item.style.transform = 'translateY(0)';
+      }, 200 + i * 60);
+    });
+  }
+});
+
+</script>
+</body>
+</html>
